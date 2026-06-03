@@ -15,22 +15,22 @@ export default function Home() {
       <Navbar />
       <main className="flex-1">
         {/* Hero Section */}
-        <div className="bg-[var(--color-eshk-teal)] text-white overflow-hidden relative">
+        <div className="bg-[var(--color-eshk-orange)] text-white overflow-hidden relative">
           <div className="absolute inset-0 opacity-10 bg-[url('https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=1600&q=80')] bg-cover bg-center" />
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 relative z-10">
             <div className="max-w-2xl">
               <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight mb-6 leading-tight">
-                قارن، وفّر، وافرش <span className="text-[var(--color-eshk-orange)]">عُشَّك</span> بذكاء.
+                قارن، وفّر، وافرش <span className="text-white underline decoration-4 underline-offset-8">عُشَّك</span> بذكاء.
               </h1>
-              <p className="text-lg md:text-xl text-teal-100 mb-10">
+              <p className="text-lg md:text-xl text-white/90 mb-10">
                 المنصة الأولى لمقارنة أسعار ومواصفات الأدوات المنزلية من أكبر المستوردين والشركات. 
                 اكتشف أفضل العروض في مكان واحد.
               </p>
               <div className="flex gap-4">
-                <Link href="/products" className="bg-[var(--color-eshk-orange)] hover:bg-orange-600 text-white font-bold py-3 px-8 rounded-full transition-colors text-lg">
+                <Link href="/products" className="bg-white hover:bg-gray-100 text-[var(--color-eshk-orange)] font-bold py-3 px-8 rounded-lg transition-colors text-lg shadow-sm">
                   تسوق الآن
                 </Link>
-                <Link href="/compare" className="bg-white/10 hover:bg-white/20 text-white font-bold py-3 px-8 rounded-full border border-white/30 transition-colors text-lg">
+                <Link href="/compare" className="bg-white/20 hover:bg-white/30 text-white font-bold py-3 px-8 rounded-lg border border-white/40 transition-colors text-lg">
                   جرب المقارنة
                 </Link>
               </div>
