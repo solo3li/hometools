@@ -1,19 +1,19 @@
 @import "tailwindcss";
 
 @theme {
-  /* Premium Homeware Brand Colors */
-  --color-eshk-primary: #0f172a; /* Midnight Slate (Very Dark Navy) */
-  --color-eshk-accent: #d97757;  /* Warm Rust/Copper */
-  --color-eshk-accent-hover: #be5c3c;
+  /* Fresh & Clean Palette */
+  --color-eshk-primary: #059669; /* Emerald Green (Fresh, Commerce-friendly) */
+  --color-eshk-accent: #10b981;  /* Lighter Green */
+  --color-eshk-accent-hover: #047857;
   --color-eshk-surface: #ffffff;
-  --color-eshk-background: #fafafa; /* Ivory/Off-white */
+  --color-eshk-background: #f9fafb; /* Very light gray */
   
   --font-sans: var(--font-cairo), ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
 }
 
 :root {
   --background: var(--color-eshk-background);
-  --foreground: var(--color-eshk-primary);
+  --foreground: #1f2937; /* Gray 800 */
 }
 
 body {
@@ -24,7 +24,7 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Custom scrollbar for an elegant touch */
+/* Minimalist scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
 }
@@ -32,24 +32,16 @@ body {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background-color: #cbd5e1;
+  background-color: #d1d5db;
   border-radius: 10px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background-color: var(--color-eshk-accent);
+  background-color: #9ca3af;
 }
 
-/* Glassmorphism utilities */
-.glass {
-  background: rgba(255, 255, 255, 0.7);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.3);
-}
-
-.glass-dark {
-  background: rgba(15, 23, 42, 0.7);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+/* Clear all previous custom styles like glassmorphism */
+.glass, .glass-dark {
+  background: transparent;
+  border: none;
+  backdrop-filter: none;
 }

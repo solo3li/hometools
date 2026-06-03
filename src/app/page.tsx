@@ -1,125 +1,112 @@
 "use client";
 
-import SplashScreen from "../components/SplashScreen";
 import Navbar from "../components/layout/Navbar";
 import Footer from "../components/layout/Footer";
 import ProductCard from "../components/ProductCard";
 import { PRODUCTS } from "../data/dummy";
 import Link from "next/link";
-import { ArrowLeft, UtensilsCrossed, Coffee, Wind, Sofa } from "lucide-react";
-import { motion } from "framer-motion";
+import { ArrowLeft, CheckCircle2, Truck, ShieldCheck } from "lucide-react";
 
 export default function Home() {
   const featuredProducts = PRODUCTS.slice(0, 4);
 
   return (
-    <SplashScreen>
+    <div className="min-h-screen flex flex-col bg-[var(--color-eshk-background)]">
       <Navbar />
-      <main className="flex-1 bg-[var(--color-eshk-background)]">
-        {/* Premium Hero Section */}
-        <div className="relative h-[90vh] min-h-[600px] flex items-center justify-center overflow-hidden">
-          {/* Background Image */}
-          <div 
-            className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-            style={{ backgroundImage: "url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1600&q=80')" }}
-          />
-          {/* Gradient Overlay */}
-          <div className="absolute inset-0 bg-gradient-to-t from-[var(--color-eshk-primary)]/80 via-transparent to-black/30" />
-          
-          {/* Glassmorphism Content Box */}
-          <motion.div 
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, delay: 0.5 }}
-            className="relative z-10 glass px-8 py-16 md:px-16 md:py-20 mx-4 max-w-3xl rounded-3xl text-center"
-          >
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-light text-[var(--color-eshk-primary)] mb-6 leading-tight">
-              تفاصيل تصنع <br/> 
-              <span className="font-bold text-[var(--color-eshk-accent)]">فخامة منزلك</span>
-            </h1>
-            <p className="text-lg md:text-xl text-gray-700 font-light mb-10 max-w-xl mx-auto leading-relaxed">
-              تسوّق أرقى الأدوات المنزلية وقارن بين أفضل الماركات العالمية لتجهيز مساحتك الخاصة بذكاء وأناقة.
-            </p>
-            <div className="flex flex-col sm:flex-row justify-center gap-4">
-              <Link href="/products" className="bg-[var(--color-eshk-primary)] text-white font-medium py-4 px-10 rounded-xl hover:bg-gray-800 transition-all shadow-lg hover:shadow-xl">
-                استكشف المجموعات
-              </Link>
-              <Link href="/compare" className="bg-white/50 backdrop-blur-sm text-[var(--color-eshk-primary)] font-medium py-4 px-10 rounded-xl border border-[var(--color-eshk-primary)]/20 hover:bg-white/80 transition-all">
-                المقارنة الذكية
-              </Link>
+      <main className="flex-1">
+        
+        {/* Clean Hero Banner */}
+        <div className="bg-white border-b border-gray-100">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24 flex flex-col md:flex-row items-center justify-between gap-12">
+            <div className="w-full md:w-1/2 text-right">
+              <span className="inline-block py-1 px-3 rounded-full bg-emerald-50 text-[var(--color-eshk-primary)] text-sm font-medium mb-6">
+                المنصة الأولى لمقارنة الأسعار
+              </span>
+              <h1 className="text-4xl md:text-5xl font-bold text-gray-900 leading-tight mb-6 tracking-tight">
+                أدواتك المنزلية بأفضل سعر، 
+                <span className="text-[var(--color-eshk-primary)] block mt-2">بكل بساطة وشفافية.</span>
+              </h1>
+              <p className="text-lg text-gray-500 mb-8 max-w-lg leading-relaxed">
+                اكتشف، قارن، ووفر عند شراء الأدوات المنزلية. نجمع لك أفضل العروض من أقوى الشركات في مكان واحد.
+              </p>
+              <div className="flex gap-4">
+                <Link href="/products" className="bg-[var(--color-eshk-primary)] text-white px-8 py-3 rounded-lg font-medium hover:bg-emerald-700 transition-colors">
+                  تصفح المنتجات
+                </Link>
+                <Link href="/compare" className="bg-white text-gray-700 border border-gray-300 px-8 py-3 rounded-lg font-medium hover:bg-gray-50 transition-colors">
+                  جرب المقارنة
+                </Link>
+              </div>
             </div>
-          </motion.div>
+            <div className="w-full md:w-1/2 flex justify-center">
+              <div className="relative w-full max-w-md aspect-square bg-emerald-50 rounded-full flex items-center justify-center p-8">
+                <img 
+                  src="https://images.unsplash.com/photo-1584990347449-a6ebaa31d9b4?w=500&q=80" 
+                  alt="Home Tools" 
+                  className="w-full h-full object-contain mix-blend-multiply" 
+                />
+              </div>
+            </div>
+          </div>
         </div>
 
-        {/* Categories Section */}
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
-          <div className="text-center mb-16">
-            <h2 className="text-sm uppercase tracking-[0.2em] text-[var(--color-eshk-accent)] font-semibold mb-3">التصنيفات</h2>
-            <h3 className="text-3xl font-light text-[var(--color-eshk-primary)]">اكتشف مساحاتك</h3>
-          </div>
-          
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-            {[
-              { icon: UtensilsCrossed, name: "المطبخ والطبخ", img: "https://images.unsplash.com/photo-1556911220-bff31c812dba?w=500&q=80" },
-              { icon: Coffee, name: "أدوات السفرة", img: "https://images.unsplash.com/photo-1611689342806-0863700ce1e4?w=500&q=80" },
-              { icon: Wind, name: "الأجهزة الكهربائية", img: "https://images.unsplash.com/photo-1585659722983-3a6750f2fd82?w=500&q=80" },
-              { icon: Sofa, name: "الديكور والزينة", img: "https://images.unsplash.com/photo-1524758631624-e2822e304c36?w=500&q=80" },
-            ].map((cat, idx) => (
-              <motion.div 
-                key={idx}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: idx * 0.1 }}
-                className="group cursor-pointer text-center"
-              >
-                <div className="relative h-48 md:h-64 rounded-2xl overflow-hidden mb-4 shadow-sm">
-                  <div className="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors z-10" />
-                  <div className="absolute inset-0 bg-cover bg-center group-hover:scale-110 transition-transform duration-700" style={{ backgroundImage: `url('${cat.img}')` }} />
-                  <div className="absolute inset-0 flex items-center justify-center z-20">
-                    <div className="w-16 h-16 rounded-full glass flex items-center justify-center text-white group-hover:scale-110 transition-transform">
-                      <cat.icon strokeWidth={1} size={28} />
-                    </div>
-                  </div>
+        {/* Features Row */}
+        <div className="border-b border-gray-100 bg-white">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+              <div className="flex items-center gap-4">
+                <div className="w-12 h-12 bg-emerald-50 rounded-full flex items-center justify-center text-[var(--color-eshk-primary)]">
+                  <CheckCircle2 size={24} strokeWidth={1.5} />
                 </div>
-                <h4 className="text-lg font-medium text-[var(--color-eshk-primary)]">{cat.name}</h4>
-              </motion.div>
+                <div>
+                  <h4 className="font-semibold text-gray-900">مقارنة شفافة</h4>
+                  <p className="text-sm text-gray-500">أسعار محدثة من جميع الشركات</p>
+                </div>
+              </div>
+              <div className="flex items-center gap-4">
+                <div className="w-12 h-12 bg-emerald-50 rounded-full flex items-center justify-center text-[var(--color-eshk-primary)]">
+                  <Truck size={24} strokeWidth={1.5} />
+                </div>
+                <div>
+                  <h4 className="font-semibold text-gray-900">توصيل سريع</h4>
+                  <p className="text-sm text-gray-500">من المستورد لباب بيتك</p>
+                </div>
+              </div>
+              <div className="flex items-center gap-4">
+                <div className="w-12 h-12 bg-emerald-50 rounded-full flex items-center justify-center text-[var(--color-eshk-primary)]">
+                  <ShieldCheck size={24} strokeWidth={1.5} />
+                </div>
+                <div>
+                  <h4 className="font-semibold text-gray-900">جودة مضمونة</h4>
+                  <p className="text-sm text-gray-500">علامات تجارية موثوقة أصلية</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Products Section */}
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+          <div className="flex justify-between items-end mb-8">
+            <div>
+              <h2 className="text-2xl font-bold text-gray-900 mb-2">أحدث الإضافات</h2>
+              <p className="text-gray-500">تشكيلة مختارة من أفضل العروض الحالية</p>
+            </div>
+            <Link href="/products" className="text-[var(--color-eshk-primary)] font-medium hover:underline flex items-center gap-1">
+              عرض الكل
+              <ArrowLeft size={16} />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {featuredProducts.map((product) => (
+              <ProductCard key={product.id} product={product} />
             ))}
           </div>
         </div>
 
-        {/* Featured Products */}
-        <div className="bg-white py-24 border-t border-gray-100">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex justify-between items-end mb-12">
-              <div>
-                <h2 className="text-sm uppercase tracking-[0.2em] text-[var(--color-eshk-accent)] font-semibold mb-3">المختارات</h2>
-                <h3 className="text-3xl font-light text-[var(--color-eshk-primary)]">القطع الأكثر طلباً</h3>
-              </div>
-              <Link href="/products" className="hidden md:flex items-center gap-2 text-sm font-medium text-[var(--color-eshk-primary)] hover:text-[var(--color-eshk-accent)] transition-colors group pb-2 border-b border-transparent hover:border-[var(--color-eshk-accent)]">
-                عرض التشكيلة كاملة
-                <ArrowLeft size={16} className="group-hover:-translate-x-1 transition-transform" />
-              </Link>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-12">
-              {featuredProducts.map((product, idx) => (
-                <div key={product.id} className={`delay-[${idx * 100}ms]`}>
-                  <ProductCard product={product} />
-                </div>
-              ))}
-            </div>
-            
-            <div className="mt-12 text-center md:hidden">
-              <Link href="/products" className="inline-flex items-center gap-2 text-sm font-medium text-[var(--color-eshk-primary)] border-b border-[var(--color-eshk-primary)] pb-1">
-                عرض التشكيلة كاملة
-                <ArrowLeft size={16} />
-              </Link>
-            </div>
-          </div>
-        </div>
       </main>
       <Footer />
-    </SplashScreen>
+    </div>
   );
 }

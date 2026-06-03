@@ -6,7 +6,6 @@ import { Product, COMPANIES } from "../data/dummy";
 import { useCartStore } from "../store/useCartStore";
 import { useCompareStore } from "../store/useCompareStore";
 import { useState } from "react";
-import { motion } from "framer-motion";
 
 export default function ProductCard({ product }: { product: Product }) {
   const { addItem } = useCartStore();
@@ -28,58 +27,38 @@ export default function ProductCard({ product }: { product: Product }) {
   };
 
   return (
-    <motion.div 
-      initial={{ opacity: 0, y: 15 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.6 }}
-      className="group flex flex-col bg-white"
-    >
-      <div className="relative h-72 w-full bg-[#f4f4f4] overflow-hidden rounded-xl mb-4">
+    <div className="flex flex-col bg-white rounded-lg border border-gray-100 hover:border-[var(--color-eshk-primary)] hover:shadow-md transition-all p-4 relative">
+      {/* Best Price Badge */}
+      {bestOffer.price === currentOffer.price && (
+        <div className="absolute top-4 right-4 z-10 bg-emerald-100 text-[var(--color-eshk-primary)] text-[10px] font-semibold px-2 py-1 rounded-md">
+          أفضل سعر
+        </div>
+      )}
+
+      {/* Product Image */}
+      <div className="relative h-48 w-full bg-white mb-4 rounded-md overflow-hidden p-2">
         <Image 
           src={product.image} 
           alt={product.name}
           fill
-          className="object-cover mix-blend-multiply transition-transform duration-700 ease-out group-hover:scale-110"
+          className="object-contain mix-blend-multiply"
         />
-        
-        {/* Hover Actions */}
-        <div className="absolute inset-x-0 bottom-0 p-4 translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-out bg-gradient-to-t from-black/50 to-transparent flex gap-2">
-          <button 
-            onClick={() => addItem(product, currentOffer)}
-            disabled={!currentOffer.inStock}
-            className="flex-1 bg-white/90 backdrop-blur text-[var(--color-eshk-primary)] font-medium py-3 rounded-lg flex items-center justify-center gap-2 hover:bg-white transition-colors text-sm"
-          >
-            <ShoppingCart size={16} />
-            <span>إضافة</span>
-          </button>
-          <button 
-            onClick={handleCompareToggle}
-            className={`w-12 h-11 flex items-center justify-center rounded-lg backdrop-blur transition-colors ${
-              isCompared 
-              ? "bg-[var(--color-eshk-accent)] text-white" 
-              : "bg-white/90 text-[var(--color-eshk-primary)] hover:bg-white"
-            }`}
-          >
-            {isCompared ? <Check size={18} /> : <Scale size={18} />}
-          </button>
-        </div>
-
-        {/* Best Price Tag */}
-        {bestOffer.price === currentOffer.price && (
-          <div className="absolute top-4 right-4 bg-[var(--color-eshk-accent)] text-white text-[10px] uppercase tracking-wider font-semibold px-3 py-1.5 rounded-full shadow-sm">
-            أفضل سعر
-          </div>
-        )}
       </div>
       
+      {/* Product Details */}
       <div className="flex flex-col flex-1">
-        <div className="text-[11px] uppercase tracking-[0.1em] text-gray-400 mb-2">{product.category}</div>
-        <h3 className="text-base font-medium text-[var(--color-eshk-primary)] mb-3 line-clamp-2 leading-relaxed">{product.name}</h3>
+        <div className="text-[11px] text-gray-400 mb-1">{product.category}</div>
+        <h3 className="text-sm font-medium text-gray-900 mb-2 line-clamp-2 leading-relaxed" title={product.name}>{product.name}</h3>
         
         <div className="mt-auto">
+          <div className="flex items-end gap-1 mb-3">
+            <span className="text-xl font-bold text-[var(--color-eshk-primary)]">{currentOffer.price}</span>
+            <span className="text-xs text-gray-500 mb-1">ج.م</span>
+          </div>
+
+          {/* Supplier Selector */}
           <select 
-            className="w-full text-xs text-gray-500 border-b border-gray-200 bg-transparent py-2 mb-3 focus:outline-none focus:border-[var(--color-eshk-primary)] transition-colors appearance-none cursor-pointer"
+            className="w-full text-xs text-gray-600 border border-gray-200 rounded-md p-2 mb-4 bg-gray-50 focus:outline-none focus:border-[var(--color-eshk-primary)] transition-colors"
             value={selectedOfferIdx}
             onChange={(e) => setSelectedOfferIdx(Number(e.target.value))}
           >
@@ -93,19 +72,34 @@ export default function ProductCard({ product }: { product: Product }) {
             })}
           </select>
 
-          <div className="flex items-end justify-between">
-            <div className="flex items-start gap-1">
-              <span className="text-xl font-light text-[var(--color-eshk-primary)]">{currentOffer.price}</span>
-              <span className="text-[10px] text-gray-500 mt-1 uppercase">ج.م</span>
-            </div>
-            {currentOffer.inStock ? (
-              <span className="text-[10px] text-green-600 bg-green-50 px-2 py-1 rounded">متوفر</span>
-            ) : (
-              <span className="text-[10px] text-red-600 bg-red-50 px-2 py-1 rounded">نفذ</span>
-            )}
+          {/* Actions */}
+          <div className="flex gap-2">
+            <button 
+              onClick={() => addItem(product, currentOffer)}
+              disabled={!currentOffer.inStock}
+              className="flex-1 bg-[var(--color-eshk-primary)] text-white font-medium py-2 rounded-md flex items-center justify-center gap-2 hover:bg-emerald-700 transition-colors disabled:bg-gray-200 disabled:text-gray-400 text-sm"
+            >
+              <ShoppingCart size={16} />
+              <span>إضافة</span>
+            </button>
+            <button 
+              onClick={handleCompareToggle}
+              title="مقارنة"
+              className={`w-10 flex items-center justify-center rounded-md border transition-colors ${
+                isCompared 
+                ? "bg-emerald-50 text-[var(--color-eshk-primary)] border-emerald-200" 
+                : "bg-white text-gray-400 border-gray-200 hover:border-[var(--color-eshk-primary)] hover:text-[var(--color-eshk-primary)]"
+              }`}
+            >
+              {isCompared ? <Check size={18} /> : <Scale size={18} />}
+            </button>
           </div>
+          
+          {!currentOffer.inStock && (
+            <div className="text-[10px] text-red-500 font-medium mt-2 text-center">نفدت الكمية من هذا المورد</div>
+          )}
         </div>
       </div>
-    </motion.div>
+    </div>
   );
 }
