@@ -29,31 +29,57 @@ export default function ProductCard({ product }: { product: Product }) {
 
   return (
     <motion.div 
-      initial={{ opacity: 0, y: 20 }}
+      initial={{ opacity: 0, y: 15 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
-      className="bg-white rounded-2xl shadow-sm hover:shadow-md transition-shadow border border-gray-100 overflow-hidden flex flex-col"
+      transition={{ duration: 0.6 }}
+      className="group flex flex-col bg-white"
     >
-      <div className="relative h-48 w-full bg-gray-100 group">
+      <div className="relative h-72 w-full bg-[#f4f4f4] overflow-hidden rounded-xl mb-4">
         <Image 
           src={product.image} 
           alt={product.name}
           fill
-          className="object-cover group-hover:scale-105 transition-transform duration-500"
+          className="object-cover mix-blend-multiply transition-transform duration-700 ease-out group-hover:scale-110"
         />
-        <div className="absolute top-2 right-2 bg-[var(--color-eshk-yellow)] text-xs font-bold px-2 py-1 rounded-md text-white">
-          أفضل سعر: {bestOffer.price} ج.م
+        
+        {/* Hover Actions */}
+        <div className="absolute inset-x-0 bottom-0 p-4 translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-out bg-gradient-to-t from-black/50 to-transparent flex gap-2">
+          <button 
+            onClick={() => addItem(product, currentOffer)}
+            disabled={!currentOffer.inStock}
+            className="flex-1 bg-white/90 backdrop-blur text-[var(--color-eshk-primary)] font-medium py-3 rounded-lg flex items-center justify-center gap-2 hover:bg-white transition-colors text-sm"
+          >
+            <ShoppingCart size={16} />
+            <span>إضافة</span>
+          </button>
+          <button 
+            onClick={handleCompareToggle}
+            className={`w-12 h-11 flex items-center justify-center rounded-lg backdrop-blur transition-colors ${
+              isCompared 
+              ? "bg-[var(--color-eshk-accent)] text-white" 
+              : "bg-white/90 text-[var(--color-eshk-primary)] hover:bg-white"
+            }`}
+          >
+            {isCompared ? <Check size={18} /> : <Scale size={18} />}
+          </button>
         </div>
+
+        {/* Best Price Tag */}
+        {bestOffer.price === currentOffer.price && (
+          <div className="absolute top-4 right-4 bg-[var(--color-eshk-accent)] text-white text-[10px] uppercase tracking-wider font-semibold px-3 py-1.5 rounded-full shadow-sm">
+            أفضل سعر
+          </div>
+        )}
       </div>
       
-      <div className="p-4 flex-1 flex flex-col">
-        <div className="text-xs text-[var(--color-eshk-teal)] font-medium mb-1">{product.category}</div>
-        <h3 className="text-lg font-bold text-gray-900 mb-2 line-clamp-2">{product.name}</h3>
+      <div className="flex flex-col flex-1">
+        <div className="text-[11px] uppercase tracking-[0.1em] text-gray-400 mb-2">{product.category}</div>
+        <h3 className="text-base font-medium text-[var(--color-eshk-primary)] mb-3 line-clamp-2 leading-relaxed">{product.name}</h3>
         
         <div className="mt-auto">
-          <label className="text-xs text-gray-500 mb-1 block">اختر العرض المستورد:</label>
           <select 
-            className="w-full text-sm border-gray-200 rounded-md bg-gray-50 py-1 px-2 mb-4 focus:ring-[var(--color-eshk-teal)] focus:border-[var(--color-eshk-teal)]"
+            className="w-full text-xs text-gray-500 border-b border-gray-200 bg-transparent py-2 mb-3 focus:outline-none focus:border-[var(--color-eshk-primary)] transition-colors appearance-none cursor-pointer"
             value={selectedOfferIdx}
             onChange={(e) => setSelectedOfferIdx(Number(e.target.value))}
           >
@@ -61,47 +87,22 @@ export default function ProductCard({ product }: { product: Product }) {
               const comp = COMPANIES.find(c => c.id === offer.companyId);
               return (
                 <option key={idx} value={idx}>
-                  {comp?.name} - {offer.price} ج.م
+                  المورد: {comp?.name}
                 </option>
               );
             })}
           </select>
 
-          <div className="flex items-center justify-between mb-4">
-            <div>
-              <span className="text-2xl font-bold text-[var(--color-eshk-orange)]">{currentOffer.price}</span>
-              <span className="text-xs text-gray-500 mr-1">ج.م</span>
+          <div className="flex items-end justify-between">
+            <div className="flex items-start gap-1">
+              <span className="text-xl font-light text-[var(--color-eshk-primary)]">{currentOffer.price}</span>
+              <span className="text-[10px] text-gray-500 mt-1 uppercase">ج.م</span>
             </div>
             {currentOffer.inStock ? (
-              <span className="text-xs text-green-600 bg-green-50 px-2 py-1 rounded-full">متوفر</span>
+              <span className="text-[10px] text-green-600 bg-green-50 px-2 py-1 rounded">متوفر</span>
             ) : (
-              <span className="text-xs text-red-600 bg-red-50 px-2 py-1 rounded-full">نفذت الكمية</span>
+              <span className="text-[10px] text-red-600 bg-red-50 px-2 py-1 rounded">نفذ</span>
             )}
-          </div>
-
-          <div className="flex space-x-reverse space-x-2">
-            <button 
-              onClick={() => addItem(product, currentOffer)}
-              disabled={!currentOffer.inStock}
-              className={`flex-1 py-2 rounded-lg flex items-center justify-center gap-2 font-medium transition-colors ${
-                currentOffer.inStock 
-                ? "bg-[var(--color-eshk-orange)] text-white hover:bg-orange-600" 
-                : "bg-gray-200 text-gray-400 cursor-not-allowed"
-              }`}
-            >
-              <ShoppingCart size={18} />
-              <span>أضف للسلة</span>
-            </button>
-            <button 
-              onClick={handleCompareToggle}
-              className={`p-2 rounded-lg border flex items-center justify-center transition-colors ${
-                isCompared 
-                ? "bg-[var(--color-eshk-teal)] border-[var(--color-eshk-teal)] text-white" 
-                : "bg-white border-gray-200 text-gray-500 hover:border-[var(--color-eshk-teal)] hover:text-[var(--color-eshk-teal)]"
-              }`}
-            >
-              {isCompared ? <Check size={20} /> : <Scale size={20} />}
-            </button>
           </div>
         </div>
       </div>

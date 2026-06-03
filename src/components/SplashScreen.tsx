@@ -9,7 +9,7 @@ export default function SplashScreen({ children }: { children: React.ReactNode }
   useEffect(() => {
     const timer = setTimeout(() => {
       setShowSplash(false);
-    }, 2500); // Show splash for 2.5 seconds
+    }, 2800); // Show splash for a bit longer to feel unhurried
     return () => clearTimeout(timer);
   }, []);
 
@@ -17,51 +17,41 @@ export default function SplashScreen({ children }: { children: React.ReactNode }
 
   return (
     <motion.div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-white"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[var(--color-eshk-primary)]"
       initial={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       animate={{ opacity: 1 }}
-      transition={{ duration: 0.5, ease: "easeInOut", delay: 2 }}
+      transition={{ duration: 0.8, ease: "easeInOut", delay: 2.2 }}
     >
       <div className="text-center flex flex-col items-center">
         <motion.div
-          initial={{ scale: 0.5, opacity: 0 }}
-          animate={{ scale: 1, opacity: 1 }}
+          initial={{ opacity: 0, y: 15 }}
+          animate={{ opacity: 1, y: 0 }}
           transition={{
-            type: "spring",
-            stiffness: 260,
-            damping: 20,
             duration: 1.5,
+            ease: "easeOut",
           }}
           className="relative"
         >
-          {/* We'll use styled text for the logo since we don't have the image file hosted for the web app, 
-              but it simulates the brand identity */}
-          <div className="flex items-center space-x-reverse space-x-2">
-            <span className="text-7xl font-bold text-[#f26522]">عُشَّ</span>
-            <span className="text-7xl font-bold text-[#00a99d]">ك</span>
+          <div className="flex items-center space-x-reverse space-x-1 tracking-widest">
+            <span className="text-5xl md:text-6xl font-light text-white">عُشَّ</span>
+            <span className="text-5xl md:text-6xl font-light text-[var(--color-eshk-accent)]">ك</span>
           </div>
           <motion.div 
-            className="absolute top-0 right-0 -mr-6 mt-2 flex flex-col items-center gap-1"
-            initial={{ y: -20, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{ delay: 0.5, duration: 0.5 }}
-          >
-            <div className="flex gap-1">
-              <div className="w-3 h-3 rounded-full bg-[#f7941d]" />
-              <div className="w-3 h-3 rounded-full bg-[#ed1e79]" />
-            </div>
-            <div className="w-3 h-3 rounded-full bg-[#00a99d]" />
-          </motion.div>
+            className="w-12 h-px bg-[var(--color-eshk-accent)] mx-auto mt-6"
+            initial={{ width: 0 }}
+            animate={{ width: 48 }}
+            transition={{ delay: 0.8, duration: 1, ease: "easeInOut" }}
+          />
         </motion.div>
         
         <motion.p
-          className="mt-6 text-xl text-gray-500 font-medium tracking-wide"
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 1, duration: 0.8 }}
+          className="mt-6 text-sm md:text-base text-gray-400 font-light tracking-wider uppercase"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 1.2, duration: 1 }}
         >
-          قارن، وفّر، وافرش بيتك بذكاء
+          الفخامة في تجهيز منزلك
         </motion.p>
       </div>
     </motion.div>
